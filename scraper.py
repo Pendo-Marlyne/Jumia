@@ -1,6 +1,6 @@
 
 import requests
-from bs4 import BeautifulSoup
+import BeautifulSoup
 import pandas as pd
 import json
 import csv
@@ -8,14 +8,12 @@ import os
 import sys
 from datetime import datetime
 from tabulate import tabulate
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
-import matplotlib.patches as mpatches
+#import matplotlib
+#matplotlib.use("Agg")
+#import matplotlib.pyplot as plt
+ #import matplotlib.patches as mpatches
 import time
 import random
-
-# ─── CONFIG ──────────────────────────────────────────────────────────────────
 
 BASE_URL = "https://www.jumia.co.ke"
 SEARCH_URL = "https://www.jumia.co.ke/catalog/?q=electronics&page={page}"
@@ -30,7 +28,6 @@ HEADERS = {
     "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
 }
 
-# ─── SCRAPER ─────────────────────────────────────────────────────────────────
 
 def scrape_jumia(pages: int = 2, min_products: int = 10) -> list[dict]:
     """Scrape product name + price from Jumia Kenya electronics catalog."""
@@ -133,8 +130,6 @@ def _demo_products() -> list[dict]:
     ]
 
 
-# ─── CURRENCY CONVERSION ─────────────────────────────────────────────────────
-
 def get_exchange_rate(base: str, target: str) -> float | None:
     """Fetch live exchange rate from open.er-api.com (free, no key required)."""
     url = EXCHANGE_API.format(base=base)
@@ -192,9 +187,6 @@ def convert_prices(products: list[dict], base: str, target: str) -> list[dict]:
         p["Scraped At"] = timestamp
 
     return products, rate
-
-
-# ─── OUTPUT ──────────────────────────────────────────────────────────────────
 
 def save_csv(products: list[dict], path: str = "jumia_prices.csv"):
     with open(path, "w", newline="", encoding="utf-8") as f:
@@ -355,8 +347,6 @@ def print_table(products: list[dict], target: str = "USD"):
         colalign=("right", "left", "right", "right"),
     ))
 
-
-# ─── MAIN ────────────────────────────────────────────────────────────────────
 
 def main():
     # Allow CLI override: python scraper.py KES USD
